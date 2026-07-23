@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071329" />
+    <title>智行 · 脑控轮椅</title>
+    <meta name="description" content="智行 NeuroMove：基于 32 位电极采集规划、30 个 EEG 解码通道与 SSVEP 范式的六指令脑控轮椅概念验证。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="fix.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top"><span class="brand-mark">N</span>NEURO<span>MOVE</span></a>
+      <nav aria-label="页面导航">
+        <a class="active" href="#top" aria-current="page">首页</a>
+        <a href="#solution">产品</a>
+        <a href="#technology">范式</a>
+        <a href="#evidence">结果</a>
+        <a href="#principle">原理</a>
+        <a href="#team">团队</a>
+      </nav>
+      <a class="header-link" href="#evidence">查看结果</a>
+    </header>
+
+    <main>
+      <section id="top" class="hero section">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> BCI EXTREME CAMP · 2026</p>
+          <p class="hero-product-name"><strong>智行 NeuroMove</strong><span>SSVEP 智能脑控轮椅</span></p>
+          <h1>让意念，<br /><em>成为方向。</em></h1>
+          <p class="hero-lede">肢体运动功能受限患者在家庭、社区及室内办公场景下，基于 32 通道 EEG SSVEP 范式，通过脑电信号解码实现轮椅前进、后退、左转、右转、停止与发射六类指令控制，解决无法稳定使用传统手控设备、日常移动高度依赖他人协助的现实痛点。</p>
+        </div>
+        <figure class="hero-art hero-visual">
+          <img src="assets/neuromove-hero.png" alt="深蓝色神经信号背景中的现代电动轮椅概念图" />
+          <figcaption>
+            <span><i></i> OFFLINE DECODING VERIFIED</span>
+            <span>30 EEG · 6 COMMANDS</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="solution" class="section problem-section">
+        <div class="section-intro">
+          <p class="eyebrow"><span></span> 01 / 产品介绍</p>
+          <h2>为谁设计？<br />解决什么痛点？</h2>
+          <p class="section-lede">产品面向保留稳定视觉与认知能力、但难以完成精细手部操作的人群，目标是在日常室内场景中提供更自主的移动选择。</p>
+        </div>
+        <div class="problem-grid">
+          <article><p class="number">01</p><h3>目标用户</h3><p>渐冻症（ALS）患者、脊髓损伤者及重度肢体障碍人士。</p></article>
+          <article><p class="number">02</p><h3>现实痛点</h3><p>传统手控设备依赖精细手部动作；全时陪护则带来高成本与自主性缺失。</p></article>
+        </div>
+        <figure class="story-image story-image--product">
+          <img src="assets/generated-user-autonomy-scene.png" loading="lazy" alt="上肢活动受限的使用者佩戴脑电帽，在居家环境中通过视觉界面表达轮椅移动意图" />
+          <figcaption><b>产品价值</b><span>将稳定的视觉注视转化为轮椅控制意图，减少对手部动作和持续协助的依赖。</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="technology" class="section technology-section">
+        <div class="section-intro">
+          <p class="eyebrow"><span></span> 02 / 范式设计</p>
+          <h2>注视一个方向，<br />大脑便给出答案。</h2>
+          <p class="section-lede">SSVEP 利用视觉皮层对周期性闪烁刺激的同步响应。教程建议重点观察 Oz、O1、O2 等枕区通道；本次最终分类进一步使用 EDF 中全部 30 个 EEG 通道，利用空间信息与谐波结构提高区分度。</p>
+        </div>
+
+        <div class="parameter-table-wrap paradigm-parameter-card" aria-labelledby="paradigm-parameter-title">
+          <div class="table-title-row">
+            <div>
+              <p class="card-label">PARADIGM PARAMETERS · 范式参数表</p>
+              <h3 id="paradigm-parameter-title">原始实验配置与实际分析口径</h3>
+            </div>
+            <span class="mapping-chip">六类 SSVEP 指令</span>
+          </div>
+          <div class="paradigm-table-scroll">
+            <table class="parameter-table paradigm-parameter-table">
+              <thead>
+                <tr><th>参数项目</th><th>设定</th><th>参数项目</th><th>设定</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>范式类型</td><td>SSVEP 六目标并行刺激</td><td>指令数量</td><td>6 类</td></tr>
+                <tr><td>刺激时间</td><td>3.0 s</td><td>执行 / 停顿</td><td>1.0 s / 1.0 s</td></tr>
+                <tr><td>采样率</td><td>250 Hz</td><td>有效分析窗</td><td>0.3–2.8 s（2.5 s）</td></tr>
+                <tr><td>采集规划</td><td>32 位电极位置</td><td>最终解码</td><td>30 个 EEG 通道</td></tr>
+                <tr><td>质控核心</td><td>O1 / O2 / Pz</td><td>解码方法</td><td>三子带 FBCCA · 1–3 次谐波</td></tr>
+                <tr><td>计划试次</td><td>每类 20 次</td><td>显示配置</td><td>1920 × 1080 · 60 Hz</td></tr>
+                <tr><td>目标尺寸</td><td>0.10 W × 0.15 H</td><td>全屏配置</td><td>0（原实验配置）</td></tr>
+                <tr><td>原始刺激频率</td><td colspan="3" class="frequency-sequence">前进 6.2 · 后退 7.2 · 左转 8.2 · 右转 9.2 · 停止 10.2 · 发射 11.2 Hz</td></tr>
+                <tr><td>最终解码参考</td><td colspan="3" class="frequency-sequence">前进 6.2 · 后退 8.2 · 左转 9.2 · 右转 7.2 · 停止 10.2 · 发射 11.2 Hz</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">“32 位”表示采集电极位置规划，“30 通道”表示 EDF 中最终参与离线解码的 EEG 通道；二者是不同口径。原始刺激频率和最终离线分析参考均列在表中。</p>
+        </div>
+
+        <div class="tech-layout essential-tech-layout">
+          <div class="electrode-card">
+            <p class="card-label">EDF EEG MONTAGE</p>
+            <div class="head-map"><div class="head-outline"></div><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i><i class="dot d5"></i><i class="dot d6"></i><i class="dot d7"></i><i class="dot active a1"></i><i class="dot active a2"></i><i class="dot active a3"></i></div>
+            <div class="channel-legend"><span><b></b>质控核心：O1 / O2 / Pz</span><span><b></b>最终解码：30 个 EEG 通道</span></div>
+          </div>
+          <figure class="method-figure timeline-figure essential-timeline">
+            <a href="assets/analysis/single-trial-timeline.png" target="_blank" rel="noopener"><img src="assets/analysis/single-trial-timeline.png" loading="lazy" alt="SSVEP 单试次时间轴，0至0.3秒舍弃，0.3至2.8秒为FBCCA有效分析窗，2.8至3秒不纳入分析" /></a>
+            <figcaption><span>单试次时间轴</span><b>实际分析采用 0.3–2.8 秒信号</b><p>0–0.3 秒为启动过渡，2.8–3.0 秒为刺激尾段，均不进入最终分类。</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="evidence" class="section evidence-section">
+        <div class="section-intro">
+          <p class="eyebrow"><span></span> 03 / 数据结果</p>
+          <h2>波形、频谱与分类结果，<br />共同回答“能否识别”。</h2>
+          <p class="section-lede">根据 SSVEP 范式展示 O2 代表性波形、训练与静息频谱，以及六类 FBCCA 内部验证结果。</p>
+        </div>
+        <div class="analysis-kpis" aria-label="FBCCA 最终验证摘要">
+          <article><strong>105</strong><span>最终有效试次</span><small>六类指令进入评估</small></article>
+          <article class="primary-kpi"><strong>72.73%</strong><span>内部验证集准确率</span><small>40 / 55</small></article>
+          <article><strong>4 / 6</strong><span>验证集联合达标类别</span><small>前进、后退、右转、停止</small></article>
+        </div>
+
+        <div class="result-spotlight">
+          <div class="result-copy">
+            <p class="card-label">FINAL VALIDATION · 最终方案</p>
+            <h3>30 通道 · 三子带 · 三谐波 FBCCA</h3>
+            <p>后半段内部验证集正确 40/55（72.73%）；全部 105 个有效试次中正确 78 次（74.29%）。</p>
+            <ul>
+              <li>最强类别：前进与停止，验证集均为 8/9</li>
+              <li>最弱类别：左转，验证集为 4/9</li>
+              <li>发射为实验演示类指令，不直接执行危险动作</li>
+            </ul>
+          </div>
+          <figure>
+            <a href="assets/analysis/fbcca-validation-overview.png" target="_blank" rel="noopener"><img src="assets/analysis/fbcca-validation-overview.png" loading="lazy" alt="30通道FBCCA最终验证结果，开发集76.0%，验证集72.7%，全部数据74.3%，右侧为六分类混淆矩阵" /></a>
+            <figcaption>开发集、内部验证集与全部数据采用不同样本口径；核心报告指标为验证集 40/55。</figcaption>
+          </figure>
+        </div>
+
+        <div class="analysis-gallery essential-result-grid">
+          <figure class="analysis-figure">
+            <a href="edf_analysis_results_cleaned/02_cleaned_o2_waveform.png" target="_blank" rel="noopener"><img src="edf_analysis_results_cleaned/02_cleaned_o2_waveform.png" loading="lazy" alt="清理后的 O2 通道代表性 EEG 波形" /></a>
+            <figcaption><span>波形</span><b>O2 代表性 EEG 波形</b><p>用于检查滤波后信号形态与幅值范围。</p></figcaption>
+          </figure>
+          <figure class="analysis-figure">
+            <a href="edf_analysis_results_cleaned/03_spectrum_before_after_cleaning.png" target="_blank" rel="noopener"><img src="edf_analysis_results_cleaned/03_spectrum_before_after_cleaning.png" loading="lazy" alt="训练信号清理前后与静息信号的 O2 频谱对比" /></a>
+            <figcaption><span>频谱</span><b>TRAIN 与 REST 频率组成</b><p>观察目标频率附近响应，并作为 SSVEP 质量检查依据。</p></figcaption>
+          </figure>
+        </div>
+
+        <p class="result-boundary"><b>结果边界：</b>72.73% 来自同一 EDF 的内部时间留出验证，用于证明离线流程可运行，不代表跨被试、跨会话或真实轮椅在线控制准确率。</p>
+      </section>
+
+      <section id="principle" class="section principle-section">
+        <div class="section-intro">
+          <p class="eyebrow"><span></span> 04 / 技术原理</p>
+          <h2>注视产生同频响应，<br />FBCCA 完成六类判别。</h2>
+          <p class="section-lede">SSVEP 是视觉皮层对周期性闪烁产生的稳定同频及谐波响应。系统截取 0.3–2.8 秒 EEG，经过三子带滤波后，与六个目标频率的 1–3 次谐波参考信号进行相关分析，得分最高的类别成为离线指令结果。</p>
+        </div>
+        <figure class="pathway-visual">
+          <img src="assets/ssvep-control-pathway.png" loading="lazy" alt="用户注视六个视觉刺激目标，脑电经过预处理与 FBCCA 分析后生成轮椅指令的过程" />
+          <figcaption><span>视觉注视</span><b>→</b><span>EEG 采集</span><b>→</b><span>三子带 FBCCA</span><b>→</b><span>六类指令</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="team" class="section team-section">
+        <div class="section-intro">
+          <p class="eyebrow"><span></span> 05 / 团队介绍</p>
+          <h2>让不同专长，<br />共同抵达同一个方向。</h2>
+          <p class="section-lede">小组按照产品与场景、科技向善、范式设计、数据验证和网页路演五个模块完成分工。</p>
+        </div>
+        <figure class="story-image story-image--team-slide">
+          <a href="assets/team-division-slide.png" target="_blank" rel="noopener">
+            <img src="assets/team-division-slide.png" loading="lazy" alt="五位成员分别负责场景与用户需求、科技向善、范式设计、数据采集与验证、落地价值与展望" />
+          </a>
+          <figcaption><b>五人五模块</b><span>每位成员独立负责一个汇报模块，并共同完成方案整合与交叉校验。</span></figcaption>
+        </figure>
+        <div class="team-grid">
+          <article><span>01</span><h3>李沛霖</h3><p>产品与场景设计</p></article>
+          <article><span>02</span><h3>佟心洋</h3><p>科技向善与用户研究</p></article>
+          <article><span>03</span><h3>徐可欣</h3><p>SSVEP 范式与实验设计</p></article>
+          <article><span>04</span><h3>黄诗婕</h3><p>脑电数据处理与验证</p></article>
+          <article><span>05</span><h3>刘沛语</h3><p>网页整合与路演表达</p></article>
+        </div>
+      </section>
+
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
